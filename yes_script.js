@@ -27,6 +27,7 @@ setInterval(createHeart, 50);
 const dateChat = new Date("2025-12-30T22:00:00"); // Date 1ère discussion
 const dateMeet = new Date("2026-01-17T14:30:00"); // Date 1ère rencontre
 const dateCouple = new Date("2026-02-06T08:00:00"); // Date officielle de couple
+const dateHome = new Date("2028-01-01T12:00:00"); // Date officielle d'emménagement
 
 function calculateTime(targetDate, elementId) {
     const now = new Date();
@@ -37,19 +38,26 @@ function calculateTime(targetDate, elementId) {
         return;
     }
 
+    const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365))
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
     const mins = Math.floor((diff / 1000 / 60) % 60);
     const secs = Math.floor((diff / 1000) % 60);
 
-    document.getElementById(elementId).innerHTML = 
-        `${days}j ${hours}h ${mins}m ${secs}s`;
+    if (years != 0) {
+        document.getElementById(elementId).innerHTML = `${days}j ${hours}h ${mins}m ${secs}s`;
+    } else if (years == 1 ) {
+        document.getElementById(elementId).innerHTML =  `${years}an ${days}j ${hours}h ${mins}m ${secs}s`;
+    } else {
+        document.getElementById(elementId).innerHTML =  `${years}ans ${days}j ${hours}h ${mins}m ${secs}s`;
+    }
 }
 
 function updateAllTimers() {
     calculateTime(dateChat, 'timer-chat');
     calculateTime(dateMeet, 'timer-meet');
     calculateTime(dateCouple, 'timer-couple');
+    calculateTime(dateCouple, 'timer-home');
 }
 
 // Mise à jour toutes les secondes
