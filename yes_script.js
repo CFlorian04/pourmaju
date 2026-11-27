@@ -57,7 +57,7 @@ function updateAllTimers() {
     calculateTime(dateChat, 'timer-chat');
     calculateTime(dateMeet, 'timer-meet');
     calculateTime(dateCouple, 'timer-couple');
-    calculateTime(dateCouple, 'timer-home');
+    calculateTime(dateHome, 'timer-home');
 }
 
 // Mise à jour toutes les secondes
