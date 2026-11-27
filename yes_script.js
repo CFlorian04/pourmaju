@@ -39,12 +39,12 @@ function calculateTime(targetDate, elementId) {
     }
 
     const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365))
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const days = Math.floor((diff / (1000 * 60 * 60 * 24)) % 365);
     const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
     const mins = Math.floor((diff / 1000 / 60) % 60);
     const secs = Math.floor((diff / 1000) % 60);
 
-    if (years != 0) {
+    if (years == 0) {
         document.getElementById(elementId).innerHTML = `${days}j ${hours}h ${mins}m ${secs}s`;
     } else if (years == 1 ) {
         document.getElementById(elementId).innerHTML =  `${years}an ${days}j ${hours}h ${mins}m ${secs}s`;
